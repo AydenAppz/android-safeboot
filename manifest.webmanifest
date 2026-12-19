@@ -1,0 +1,18 @@
+{
+  "name": "Android SafeBoot",
+  "short_name": "SafeBoot",
+  "description": "Classic Material Design device-safety dashboard",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#009688",
+  "icons": [
+    {
+      "src": "icons/safeboot.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
