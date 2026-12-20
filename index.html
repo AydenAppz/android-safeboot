@@ -1,115 +1,36 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#009688">
-  <meta name="description" content="Android SafeBoot — a classic Material Design device-safety dashboard.">
-  <title>Android SafeBoot</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/safeboot.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="app-bar">
-    <div class="brand-mark" aria-hidden="true">✓</div>
-    <div class="brand">
-      <div class="app-title">Android SafeBoot</div>
-      <div class="app-subtitle">Device Safety Center</div>
-    </div>
-    <button class="icon-button" id="refreshButton" aria-label="Refresh device information" title="Refresh">↻</button>
-  </header>
-
-  <main class="page">
-    <section class="welcome">
-      <div>
-        <div class="eyebrow">CLASSIC MATERIAL EDITION</div>
-        <h1>Welcome back</h1>
-        <p>Your device safety dashboard.</p>
-      </div>
-      <div class="shield" aria-hidden="true">✓</div>
-    </section>
-
-    <section class="status-card card">
-      <div class="card-heading">
-        <span class="status-dot"></span>
-        <h2>Protection overview</h2>
-      </div>
-      <p class="status-title">Prototype mode</p>
-      <p class="muted">SafeBoot is currently a website. It has not changed your phone or made a full system backup.</p>
-      <div class="status-footer"><span class="pill">READ-ONLY</span><span class="muted small">No system changes</span></div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">DEVICE</h2>
-      <div class="info-grid">
-        <article class="info-card card">
-          <div class="tile-icon teal">▣</div>
-          <div class="info-label">Device</div>
-          <div class="info-value" id="deviceModel">Checking…</div>
-        </article>
-        <article class="info-card card">
-          <div class="tile-icon blue">◉</div>
-          <div class="info-label">Browser</div>
-          <div class="info-value" id="browserInfo">Checking…</div>
-        </article>
-        <article class="info-card card">
-          <div class="tile-icon amber">▤</div>
-          <div class="info-label">Screen</div>
-          <div class="info-value" id="screenInfo">Checking…</div>
-        </article>
-        <article class="info-card card">
-          <div class="tile-icon purple">▱</div>
-          <div class="info-label">Web storage</div>
-          <div class="info-value" id="storageInfo">Checking…</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">BACKUP CENTER</h2>
-      <article class="card action-card">
-        <div class="action-icon teal">▣</div>
-        <div class="action-copy">
-          <h3>Backup status</h3>
-          <p id="backupStatus">No SafeBoot backup has been created.</p>
-        </div>
-        <span class="chevron">›</span>
-      </article>
-      <button class="primary-button" id="backupButton">CREATE BACKUP REPORT</button>
-      <p class="helper">This creates a small report about this website's status. It does not copy apps, photos, messages, or Android system data.</p>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">TOOLS</h2>
-      <article class="card tool-card">
-        <div class="tool-icon blue">▤</div>
-        <div><h3>Storage Manager</h3><p>View browser storage availability.</p></div>
-      </article>
-      <article class="card tool-card">
-        <div class="tool-icon purple">⇄</div>
-        <div><h3>OS Manager</h3><p>Compatibility notes only. No flashing or partition changes.</p></div>
-        <span class="pill muted-pill">RESEARCH</span>
-      </article>
-      <article class="card tool-card">
-        <div class="tool-icon amber">⚙</div>
-        <div><h3>Safety Checks</h3><p>Keep the original Android installation untouched.</p></div>
-      </article>
-    </section>
-
-    <section class="notice">
-      <strong>Important</strong>
-      <p>A website cannot access protected Android app data, make a complete phone backup, unlock the bootloader, or create a true dual-boot setup. SafeBoot will clearly identify what it can and cannot access.</p>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <a class="nav-item selected" href="#top" aria-current="page"><span>▦</span><small>Dashboard</small></a>
-    <a class="nav-item" href="#backup"><span>▣</span><small>Backup</small></a>
-    <a class="nav-item" href="#tools"><span>⚙</span><small>Tools</small></a>
-  </nav>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#009688"><meta name="description" content="Android SafeBoot classic Material dashboard">
+<title>Android SafeBoot</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/safeboot.svg"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="bar"><div class="logo">✓</div><div><b>Android SafeBoot</b><small>Device Safety Center</small></div><button id="refresh" aria-label="Refresh">↻</button></header>
+<main>
+<div class="welcome"><div><small class="eyebrow">CLASSIC MATERIAL EDITION · v0.2</small><h1>Welcome back</h1><p>Your device safety dashboard.</p></div><div class="shield">✓</div></div>
+<section class="card status"><h2><i></i> Protection overview</h2><h3>Prototype mode</h3><p>This is a website, not a full-device backup tool. It has not changed your phone.</p><span class="pill">READ-ONLY</span></section>
+<h2 class="section">DEVICE</h2><div class="grid">
+<div class="card tile"><span>▣</span><small>Device</small><b id="device">Checking…</b></div>
+<div class="card tile"><span>◉</span><small>Browser</small><b id="browser">Checking…</b></div>
+<div class="card tile"><span>▤</span><small>Screen</small><b id="screen">Checking…</b></div>
+<div class="card tile"><span>▱</span><small>Web storage</small><b id="storage">Checking…</b></div></div>
+<h2 class="section" id="os">OS MANAGER</h2>
+<section class="card os">
+<div class="osrow"><span class="number">1</span><div><b>Primary OS</b><small>Android 6.0.1 Marshmallow</small></div><span class="pill">CURRENT</span></div>
+<hr><div class="osrow"><span class="number blue">2</span><div><b>Secondary OS</b><small>Android 4.4.4 KitKat</small></div><span class="pill grey">NOT INSTALLED</span></div>
+<p class="hint">These are project targets, not a live scan of installed operating systems.</p>
+<button class="secondary" id="check">RUN SAFE COMPATIBILITY CHECK</button><p class="hint" id="checkResult">Not assessed yet. No device changes will be made.</p>
+</section>
+<h2 class="section" id="backup">BACKUP CENTER</h2>
+<section class="card backup"><b>Backup status</b><p id="backupStatus">No SafeBoot backup report has been created.</p><button id="report">CREATE BACKUP STATUS REPORT</button><p class="hint">This downloads a small status report only. It does not copy photos, messages, apps, or Android system data.</p></section>
+<h2 class="section">DATA PROTECTION</h2>
+<section class="card protect"><div class="protecttitle"><span>✓</span><div><b>Preserve existing data</b><small>SafeBoot's top priority</small></div></div>
+<ul><li>No automatic formatting or partition changes</li><li>No bootloader or recovery modifications</li><li>Warn before potentially destructive operations</li><li class="warn">No verified full-device backup yet</li></ul>
+<div class="warning">A zero-data-loss guarantee is not possible. Do not attempt OS installation until a complete, verified backup and a safe recovery method exist.</div></section>
+<h2 class="section">TOOLS</h2>
+<section class="card tool"><b>Storage Manager</b><small>View browser storage availability.</small></section>
+<section class="card tool"><b>OS Manager</b><small>Compatibility research only. No flashing or partition changes.</small></section>
+<div class="foot">Android SafeBoot is a read-only planning prototype. A website cannot access protected Android data, unlock the bootloader, or create true dual boot.</div>
+</main>
+<nav><a href="#">▦<small>Dashboard</small></a><a href="#backup">▣<small>Backup</small></a><a href="#os">⇄<small>OS Manager</small></a></nav>
+<div id="toast" role="status"></div><script src="app.js"></script></body></html>

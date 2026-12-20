@@ -1,76 +1,10 @@
-const $ = (id) => document.getElementById(id);
-
-function getBrowserName() {
-  const ua = navigator.userAgent || "";
-  if (/Chrome/i.test(ua)) return "Chrome";
-  if (/Firefox/i.test(ua)) return "Firefox";
-  if (/Safari/i.test(ua)) return "Safari";
-  return "Web browser";
-}
-function getDeviceName() {
-  const ua = navigator.userAgent || "";
-  if (/Nexus 5/i.test(ua)) return "Nexus 5";
-  if (/Android/i.test(ua)) return "Android device";
-  return "Device";
-}
-async function updateDeviceInfo() {
-  $("deviceModel").textContent = getDeviceName();
-  $("browserInfo").textContent = getBrowserName();
-  $("screenInfo").textContent = `${screen.width} × ${screen.height}`;
-  try {
-    if (navigator.storage && navigator.storage.estimate) {
-      const estimate = await navigator.storage.estimate();
-      const quota = estimate.quota ? `${Math.round(estimate.quota / 1048576)} MB available quota` : "Supported";
-      $("storageInfo").textContent = quota;
-    } else {
-      $("storageInfo").textContent = "Limited support";
-    }
-  } catch {
-    $("storageInfo").textContent = "Unavailable";
-  }
-}
-function showToast(message) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(window.safeBootToastTimer);
-  window.safeBootToastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
-}
-$("refreshButton").addEventListener("click", () => {
-  updateDeviceInfo();
-  showToast("Device information refreshed.");
-});
-$("backupButton").addEventListener("click", () => {
-  const report = {
-    product: "Android SafeBoot",
-    version: "0.1 prototype",
-    generatedAt: new Date().toISOString(),
-    mode: "read-only website",
-    device: getDeviceName(),
-    browser: getBrowserName(),
-    screen: `${screen.width}x${screen.height}`,
-    backupStatus: "No phone backup created",
-    limitations: [
-      "This report is not a full device backup.",
-      "A website cannot read protected Android app data or system partitions.",
-      "No bootloader, recovery, or partition changes were made."
-    ]
-  };
-  const blob = new Blob([JSON.stringify(report, null, 2)], {type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "Android-SafeBoot-status-report.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  $("backupStatus").textContent = "Status report downloaded (not a phone backup).";
-  showToast("SafeBoot status report created.");
-});
-updateDeviceInfo();
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
-  });
-}
+const $=id=>document.getElementById(id);
+function browserName(){const u=navigator.userAgent;if(/Chrome/i.test(u))return "Chrome";if(/Firefox/i.test(u))return "Firefox";if(/Safari/i.test(u))return "Safari";return "Web browser"}
+function deviceName(){const u=navigator.userAgent;if(/Nexus 5/i.test(u))return "Nexus 5";if(/Android/i.test(u))return "Android device";return "Device"}
+function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+async function refresh(){ $("device").textContent=deviceName();$("browser").textContent=browserName();$("screen").textContent=screen.width+" × "+screen.height;try{const e=await navigator.storage.estimate();$("storage").textContent=e.quota?Math.round(e.quota/1048576)+" MB quota":"Supported"}catch{$("storage").textContent="Unavailable"}}
+$("refresh").onclick=()=>{refresh();toast("Device information refreshed.")};
+$("check").onclick=()=>{$("checkResult").textContent="Preliminary only: this website cannot inspect bootloader state, partitions, or ROM compatibility. No changes were made.";toast("Safe check complete — no device changes made.")};
+$("report").onclick=()=>{const r={product:"Android SafeBoot",version:"0.2 prototype",created:new Date().toISOString(),mode:"read-only website",device:deviceName(),browser:browserName(),screen:screen.width+"x"+screen.height,backupStatus:"No full-device backup created",notes:["This is a status report, not a phone backup.","Protected Android app data and system partitions are inaccessible to this website.","No bootloader, recovery, or partition changes were made."]};const blob=new Blob([JSON.stringify(r,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Android-SafeBoot-status-report.json";a.click();URL.revokeObjectURL(u);$("backupStatus").textContent="Status report downloaded — not a phone backup.";toast("Status report created.")};
+refresh();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));

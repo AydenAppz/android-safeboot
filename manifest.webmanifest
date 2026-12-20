@@ -1,7 +1,6 @@
 {
   "name": "Android SafeBoot",
   "short_name": "SafeBoot",
-  "description": "Classic Material Design device-safety dashboard",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

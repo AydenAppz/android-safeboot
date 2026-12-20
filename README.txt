@@ -1,28 +1,14 @@
-ANDROID SAFEBOOT — CLASSIC MATERIAL EDITION
-Version 0.1 prototype
+ANDROID SAFEBOOT — CLASSIC MATERIAL EDITION v0.2
 
-WHAT THIS IS
-A small, read-only web app designed with the visual style of Android 5/6.
-It can be hosted on an HTTPS website and opened from the Nexus 5 browser.
-If supported by the browser, use its menu and choose "Add to Home screen".
+New in v0.2:
+- OS Manager with project targets: Android 6.0.1 Marshmallow and Android 4.4.4 KitKat
+- Informational compatibility check
+- Data Protection rules and warnings
+- Status report download
 
-FILES
-index.html          Main dashboard
-styles.css          Classic Material-style appearance
-app.js              Device/browser display and status-report download
-manifest.webmanifest PWA metadata
-service-worker.js   Offline app-shell cache
-icons/              App icon
-
-IMPORTANT LIMITATIONS
-This is a website/PWA, not a native Android application.
-It cannot make a complete Android backup or access protected app data,
-messages, private app folders, system partitions, bootloader, or recovery.
-The "Create Backup Report" button downloads a JSON status report only.
-The OS Manager is informational and does not flash or modify the device.
-
-HOSTING
-For PWA installation and offline caching, host these files on an HTTPS
-website. GitHub Pages is one possible free static hosting option.
-Opening index.html directly as a local file may show the page, but PWA
-installation and service-worker features generally require HTTPS or localhost.
+This is a website/PWA, not a native Android app. It cannot make a full
+phone backup, access protected app data or system partitions, unlock a
+bootloader, or create true dual boot. Compatibility check is informational
+only. Status report is not a phone backup. No zero-data-loss guarantee is
+possible. Do not attempt OS installation without a complete verified backup
+and a safe recovery method.
